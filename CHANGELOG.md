@@ -8,7 +8,10 @@ Tutte le modifiche rilevanti di MyItalgas per Home Assistant.
 
 - Dal 22 novembre 2026 l'integrazione non trovava più le forniture e segnalava il PDR
   come non associato al profilo: con il rinnovo grafico del portale il pulsante
-  "Visualizza Letture" non è più un link. Ora viene riconosciuto in entrambe le forme.
+  "Visualizza Letture" non è più un link. Ora viene riconosciuto in entrambe le forme
+  (#1, grazie a @mad145 per la correzione in #2).
+- Anche l'export CSV e le pagine dei risultati delle letture vengono riconosciuti se il
+  portale trasforma i link in pulsanti.
 
 ## [1.3.0] - 2026-10-19
 
