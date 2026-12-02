@@ -359,16 +359,18 @@ class PortaleFinto:
             )
             for i in range(3)
         }
+        # come sul portale: dalla seconda pagina i link di export riportano anche la pagina
+        export = {f"d-{TABELLA}-p": str(pagina)} if pagina > 1 else {}
         return _riempi(
             _fixture("risultati.html"),
             {
                 "BANNER": banner,
                 "RIGHE": righe,
                 "EXPORT_CSV": self._query(
-                    fornitura, da, a, **{"6578706f7274": "1", f"d-{TABELLA}-e": "1"}
+                    fornitura, da, a, **export, **{"6578706f7274": "1", f"d-{TABELLA}-e": "1"}
                 ),
                 "EXPORT_XLS": self._query(
-                    fornitura, da, a, **{"6578706f7274": "1", f"d-{TABELLA}-e": "2"}
+                    fornitura, da, a, **export, **{"6578706f7274": "1", f"d-{TABELLA}-e": "2"}
                 ),
                 **ordina,
             },

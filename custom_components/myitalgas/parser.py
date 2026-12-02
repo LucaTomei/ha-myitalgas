@@ -379,7 +379,9 @@ def pagina_letture(radice: Nodo) -> PaginaLetture:
         href = _destinazione(nodo)
         if "6578706f7274=1" in href and re.search(r"d-\d+-e=1\b", href):
             link_csv = link_csv or href
-        elif (m := RE_PAGINA.search(href)) and not re.search(r"d-\d+-[so]=", href):
+        # dalla seconda pagina anche i link di export riportano d-…-p=N:
+        # si escludono insieme a quelli di ordinamento
+        elif (m := RE_PAGINA.search(href)) and not re.search(r"d-\d+-[soe]=", href):
             pagine.setdefault(int(m.group(1)), href)
 
     return PaginaLetture(

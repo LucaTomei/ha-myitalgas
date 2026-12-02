@@ -157,6 +157,16 @@ def test_risultati_paginati() -> None:
     assert sorted(pagina.link_pagine) == [2, 3]
 
 
+def test_risultati_seconda_pagina() -> None:
+    """Dalla seconda pagina i link di export riportano d-…-p=N: non sono link a pagine."""
+    pagina = parser.pagina_letture(parser.analizza(_pagina_risultati(21, pagina=2)))
+    assert len(pagina.letture) == 10
+    assert pagina.link_csv is not None
+    assert "d-4012067-e=1" in pagina.link_csv
+    assert sorted(pagina.link_pagine) == [1, 3]
+    assert not any("6578706f7274" in href for href in pagina.link_pagine.values())
+
+
 def test_risultati_con_bottoni() -> None:
     """Export CSV e pagine riconosciuti anche se i link diventano <button data-navigate-to>."""
     html = _pagina_risultati(21)
