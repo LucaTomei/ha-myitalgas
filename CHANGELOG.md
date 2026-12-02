@@ -2,6 +2,13 @@
 
 Tutte le modifiche rilevanti di MyItalgas per Home Assistant.
 
+## [1.3.2] - 2026-12-02
+
+### Correzioni
+
+- Lettura dei risultati su più pagine: dalla seconda pagina il link "Esporta Excel"
+  del portale non viene più scambiato per un link a una pagina dei risultati.
+
 ## [1.3.1] - 2026-12-02
 
 ### Correzioni
