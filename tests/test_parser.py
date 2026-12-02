@@ -157,6 +157,17 @@ def test_risultati_paginati() -> None:
     assert sorted(pagina.link_pagine) == [2, 3]
 
 
+def test_risultati_con_bottoni() -> None:
+    """Export CSV e pagine riconosciuti anche se i link diventano <button data-navigate-to>."""
+    html = _pagina_risultati(21)
+    con_link = parser.pagina_letture(parser.analizza(html))
+    html = html.replace("<a href=", "<button data-navigate-to=").replace("</a>", "</button>")
+    con_bottoni = parser.pagina_letture(parser.analizza(html))
+    assert con_bottoni.link_csv == con_link.link_csv
+    assert con_bottoni.link_pagine == con_link.link_pagine
+    assert sorted(con_bottoni.link_pagine) == [2, 3]
+
+
 @pytest.mark.parametrize(("n", "totale"), [(1, 1), (7, 7), (10, 10)])
 def test_risultati_su_una_pagina(n: int, totale: int) -> None:
     """Banner "Un elemento trovato" e "visualizzati tutti gli elementi"."""

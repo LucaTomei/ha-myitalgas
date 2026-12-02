@@ -374,8 +374,9 @@ def pagina_letture(radice: Nodo) -> PaginaLetture:
 
     link_csv = None
     pagine: dict[int, str] = {}
-    for a in radice.trova_tutti(lambda n: n.tag == "a" and n.get("href")):
-        href = a.get("href")
+    # come per le forniture, i link possono diventare <button data-navigate-to>
+    for nodo in radice.trova_tutti(lambda n: bool(_destinazione(n))):
+        href = _destinazione(nodo)
         if "6578706f7274=1" in href and re.search(r"d-\d+-e=1\b", href):
             link_csv = link_csv or href
         elif (m := RE_PAGINA.search(href)) and not re.search(r"d-\d+-[so]=", href):
