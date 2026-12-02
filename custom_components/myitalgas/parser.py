@@ -256,12 +256,17 @@ def messaggi_errore(radice: Nodo) -> list[str]:
     return messaggi
 
 
+def _destinazione(nodo: Nodo) -> str:
+    """Indirizzo a cui porta un link (<a href>) o un bottone (<button data-navigate-to>)."""
+    return (nodo.get("href") or nodo.get("data-navigate-to")).strip()
+
+
 def forniture(radice: Nodo) -> list[Fornitura]:
     """Elenco delle forniture nella pagina "Le mie letture"."""
     trovate: dict[str, Fornitura] = {}
-    for link in radice.trova_tutti(
-        lambda n: n.tag == "a" and "elencoLetture.action" in n.get("href")
-    ):
+    # dal 22/11/2026 "Visualizza Letture" è un <button data-navigate-to="...">,
+    # prima era un <a href="...">: si accettano entrambi
+    for link in radice.trova_tutti(lambda n: "elencoLetture.action" in _destinazione(n)):
         contenitore = next((a for a in link.antenati() if RE_PDR.search(a.testo)), None)
         if contenitore is None:
             continue
@@ -285,7 +290,7 @@ def forniture(radice: Nodo) -> list[Fornitura]:
         matricola = re.search(r"Matricola contatore\s+(\S+)", testo)
         trovate[pdr] = Fornitura(
             pdr=pdr,
-            link=link.get("href").strip(),
+            link=_destinazione(link),
             alias=alias.testo if alias else "",
             indirizzo=titoli[0] if titoli else "",
             venditore=sottotitoli[0] if sottotitoli else "",
