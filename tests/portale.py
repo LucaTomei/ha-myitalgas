@@ -203,8 +203,8 @@ class PortaleFinto:
             self._al_login()
         return self._forniture_html()
 
-    def _forniture_html(self) -> web.Response:
-        riga = _fixture("fornitura_riga.html")
+    def _forniture_html(self, modello: str = "fornitura_riga.html") -> web.Response:
+        riga = _fixture(modello)
         righe = "".join(
             _riempi(
                 riga,

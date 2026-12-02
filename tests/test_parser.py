@@ -122,7 +122,17 @@ def test_forniture() -> None:
     assert seconda.indirizzo == "VIA DEL MARE 5, OSTIA (RM)"
     assert seconda.venditore == "ALTRO VENDITORE S.R.L."
     assert seconda.matricola == "MIT0000000000002"
-    assert seconda.link == "elencoLetture.action?id=ID-SECONDA"
+    assert seconda.link == "/clienti/elencoLetture.action?id=ID-SECONDA"
+
+
+def test_forniture_vecchio_portale() -> None:
+    """Fino al 21/11/2026 "Visualizza Letture" era un <a href> invece di un <button>."""
+    portale = PortaleFinto()
+    html = _html(portale._forniture_html("fornitura_riga_2025.html"))
+    trovate = parser.forniture(parser.analizza(html))
+    assert [f.pdr for f in trovate] == ["01234567890123"]
+    assert trovate[0].link == f"elencoLetture.action?id={portale.forniture[0].id}"
+    assert trovate[0].alias == "Casa"
 
 
 def test_forniture_vuote() -> None:
